@@ -3,14 +3,14 @@
 # Affiche la version, et écrit next=<version> dans $GITHUB_OUTPUT dans GitHub Actions.
 set -euo pipefail
 
-# Dernier tag de version, ou v0.0.0 si le dépôt n'en a pas encore
+# Dernier tag de version, ou 0.0.0 si le dépôt n'en a pas encore
 last_tag() {
-  git describe --tags --abbrev=0 --match 'v*' 2>/dev/null || echo v0.0.0
+  git describe --tags --abbrev=0 --match '[0-9]*' 2>/dev/null || echo 0.0.0
 }
 
 # Messages de commit (titre + corps) depuis un tag donné
 commits_since() {
-  if [ "$1" = v0.0.0 ]; then
+  if [ "$1" = 0.0.0 ]; then
     git log --format='%s%n%b'
   else
     git log "$1..HEAD" --format='%s%n%b'
@@ -28,14 +28,14 @@ bump_type() {
   fi
 }
 
-# next_version v1.4.2 minor → v1.5.0
+# next_version 1.4.2 minor → 1.5.0
 next_version() {
   local major minor patch
   IFS=. read -r major minor patch <<< "${1#v}"
   case "$2" in
-    major) echo "v$((major + 1)).0.0" ;;
-    minor) echo "v$major.$((minor + 1)).0" ;;
-    patch) echo "v$major.$minor.$((patch + 1))" ;;
+    major) echo "$((major + 1)).0.0" ;;
+    minor) echo "$major.$((minor + 1)).0" ;;
+    patch) echo "$major.$minor.$((patch + 1))" ;;
   esac
 }
 

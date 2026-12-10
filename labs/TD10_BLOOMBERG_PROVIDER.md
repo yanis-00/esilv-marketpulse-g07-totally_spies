@@ -310,8 +310,7 @@ def fetch_raw_bloomberg_history(
     identifier,
     start_date,
     end_date,
-):
-    ...
+): ...
 ```
 
 Only the instructor-approved classroom mechanism belongs inside this boundary.
@@ -340,8 +339,7 @@ Conceptual contract:
 def normalize_bloomberg_history(
     raw_data,
     canonical_ticker,
-):
-    ...
+): ...
 ```
 
 Output fields:

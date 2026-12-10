@@ -265,7 +265,7 @@ List of rows:
         "ticker": "AAPL",
         "value": 100.0,
     },
-    ...
+    ...,
 ]
 ```
 
@@ -446,28 +446,18 @@ def build_market_snapshot():
         benchmark_prices,
     )
 
-    instrument_return = calculate_period_return(
-        aligned_instrument
+    instrument_return = calculate_period_return(aligned_instrument)
+
+    benchmark_return = calculate_period_return(aligned_benchmark)
+
+    relative_performance = calculate_relative_performance(
+        instrument_return,
+        benchmark_return,
     )
 
-    benchmark_return = calculate_period_return(
-        aligned_benchmark
-    )
+    instrument_base_100 = calculate_base_100(aligned_instrument)
 
-    relative_performance = (
-        calculate_relative_performance(
-            instrument_return,
-            benchmark_return,
-        )
-    )
-
-    instrument_base_100 = calculate_base_100(
-        aligned_instrument
-    )
-
-    benchmark_base_100 = calculate_base_100(
-        aligned_benchmark
-    )
+    benchmark_base_100 = calculate_base_100(aligned_benchmark)
 
     return {
         "provider": ...,

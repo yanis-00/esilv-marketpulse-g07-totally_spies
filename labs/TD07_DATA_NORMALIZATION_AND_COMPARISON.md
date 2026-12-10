@@ -283,10 +283,7 @@ def normalize_price_row(row):
 Then:
 
 ```python
-normalized_prices = [
-    normalize_price_row(row)
-    for row in prices
-]
+normalized_prices = [normalize_price_row(row) for row in prices]
 ```
 
 Why keep this outside `analytics.py`?
@@ -339,10 +336,7 @@ In `src/analytics.py`:
 
 ```python
 def index_by_date(prices):
-    return {
-        row["date"]: row
-        for row in prices
-    }
+    return {row["date"]: row for row in prices}
 ```
 
 This converts:
@@ -371,20 +365,11 @@ def align_series(instrument_prices, benchmark_prices):
     instrument_by_date = index_by_date(instrument_prices)
     benchmark_by_date = index_by_date(benchmark_prices)
 
-    common_dates = sorted(
-        set(instrument_by_date)
-        & set(benchmark_by_date)
-    )
+    common_dates = sorted(set(instrument_by_date) & set(benchmark_by_date))
 
-    aligned_instrument = [
-        instrument_by_date[date]
-        for date in common_dates
-    ]
+    aligned_instrument = [instrument_by_date[date] for date in common_dates]
 
-    aligned_benchmark = [
-        benchmark_by_date[date]
-        for date in common_dates
-    ]
+    aligned_benchmark = [benchmark_by_date[date] for date in common_dates]
 
     return aligned_instrument, aligned_benchmark
 ```
@@ -444,13 +429,9 @@ def calculate_period_return(prices):
 Then:
 
 ```python
-instrument_return = calculate_period_return(
-    aligned_instrument
-)
+instrument_return = calculate_period_return(aligned_instrument)
 
-benchmark_return = calculate_period_return(
-    aligned_benchmark
-)
+benchmark_return = calculate_period_return(aligned_benchmark)
 ```
 
 Interpretation:
@@ -524,11 +505,13 @@ def calculate_base_100(prices):
     result = []
 
     for row in prices:
-        result.append({
-            "date": row["date"],
-            "ticker": row["ticker"],
-            "value": row["close"] / first_close * 100,
-        })
+        result.append(
+            {
+                "date": row["date"],
+                "ticker": row["ticker"],
+                "value": row["close"] / first_close * 100,
+            }
+        )
 
     return result
 ```
@@ -728,15 +711,15 @@ def calculate_daily_returns(prices):
         previous = prices[index - 1]
         current = prices[index]
 
-        value = (
-            current["close"] / previous["close"] - 1
-        ) * 100
+        value = (current["close"] / previous["close"] - 1) * 100
 
-        returns.append({
-            "date": current["date"],
-            "ticker": current["ticker"],
-            "return": value,
-        })
+        returns.append(
+            {
+                "date": current["date"],
+                "ticker": current["ticker"],
+                "return": value,
+            }
+        )
 
     return returns
 ```

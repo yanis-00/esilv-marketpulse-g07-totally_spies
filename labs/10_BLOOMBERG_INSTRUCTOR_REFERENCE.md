@@ -228,14 +228,12 @@ canonical rows
 Conceptual signatures:
 
 ```python
-def load_bloomberg_reference_sample(path):
-    ...
+def load_bloomberg_reference_sample(path): ...
 
 
 def normalize_bloomberg_reference_series(
     series,
-):
-    ...
+): ...
 ```
 
 The exact production Bloomberg acquisition mechanism is intentionally not defined here because it depends on the actual classroom environment.

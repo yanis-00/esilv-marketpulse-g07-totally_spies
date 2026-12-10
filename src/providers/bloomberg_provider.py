@@ -1,7 +1,5 @@
-
-from pathlib import Path
 import json
-
+from pathlib import Path
 
 BLOOMBERG_IDENTIFIERS = {
     "AAPL": "AAPL US Equity",
@@ -30,37 +28,32 @@ def normalize_bloomberg_history(raw_data, canonical_ticker):
     into MarketPulse canonical rows.
     """
     series = next(
-        (
-            item for item in raw_data["series"]
-            if item["canonical_ticker"] == canonical_ticker
-        ),
+        (item for item in raw_data["series"] if item["canonical_ticker"] == canonical_ticker),
         None,
     )
 
     if series is None:
-        raise ValueError(
-            f"No Bloomberg sample series found for {canonical_ticker}"
-        )
+        raise ValueError(f"No Bloomberg sample series found for {canonical_ticker}")
 
     expected_identifier = BLOOMBERG_IDENTIFIERS[canonical_ticker]
 
     if series["provider_identifier"] != expected_identifier:
-        raise ValueError(
-            f"Unexpected Bloomberg identifier for {canonical_ticker}"
-        )
+        raise ValueError(f"Unexpected Bloomberg identifier for {canonical_ticker}")
 
     rows = []
 
     for observation in series["observations"]:
-        rows.append({
-            "date": observation["observation_date"],
-            "ticker": canonical_ticker,
-            "open": float(observation["open_value"]),
-            "high": float(observation["high_value"]),
-            "low": float(observation["low_value"]),
-            "close": float(observation["close_value"]),
-            "volume": int(observation["volume_value"]),
-        })
+        rows.append(
+            {
+                "date": observation["observation_date"],
+                "ticker": canonical_ticker,
+                "open": float(observation["open_value"]),
+                "high": float(observation["high_value"]),
+                "low": float(observation["low_value"]),
+                "close": float(observation["close_value"]),
+                "volume": int(observation["volume_value"]),
+            }
+        )
 
     return rows
 

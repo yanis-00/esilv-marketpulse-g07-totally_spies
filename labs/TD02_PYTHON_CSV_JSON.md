@@ -352,8 +352,7 @@ filtering
 Create:
 
 ```python
-def get_first_close(prices):
-    ...
+def get_first_close(prices): ...
 ```
 
 The function should:
@@ -373,8 +372,7 @@ SP500 -> 6600.00
 Then create:
 
 ```python
-def get_last_close(prices):
-    ...
+def get_last_close(prices): ...
 ```
 
 Expected values:
@@ -397,8 +395,7 @@ Create one reusable function.
 Suggested signature:
 
 ```python
-def display_market_summary(asset, prices, show_currency=True):
-    ...
+def display_market_summary(asset, prices, show_currency=True): ...
 ```
 
 It should display:
@@ -532,8 +529,9 @@ prices[0]
 
 instrument["ticker"]
 
-def get_last_close(prices):
-    ...
+
+def get_last_close(prices): ...
+
 
 if row["ticker"] == ticker:
     ...
@@ -587,15 +585,13 @@ Complete optional work only after the CORE definition of done is satisfied.
 Create:
 
 ```python
-def get_first_date(prices):
-    ...
+def get_first_date(prices): ...
 ```
 
 and:
 
 ```python
-def get_last_date(prices):
-    ...
+def get_last_date(prices): ...
 ```
 
 Expected common sample range:

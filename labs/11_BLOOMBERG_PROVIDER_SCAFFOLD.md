@@ -53,9 +53,7 @@ import json
 from pathlib import Path
 
 
-REFERENCE_SAMPLE = Path(
-    "data/sample/bloomberg_reference_sample.json"
-)
+REFERENCE_SAMPLE = Path("data/sample/bloomberg_reference_sample.json")
 
 
 def load_bloomberg_reference_sample(
@@ -73,16 +71,10 @@ def find_reference_series(
     provider_identifier,
 ):
     for series in payload["series"]:
-        if (
-            series["provider_identifier"]
-            == provider_identifier
-        ):
+        if series["provider_identifier"] == provider_identifier:
             return series
 
-    raise ValueError(
-        "Approved Bloomberg-stage series not found: "
-        f"{provider_identifier}"
-    )
+    raise ValueError(f"Approved Bloomberg-stage series not found: {provider_identifier}")
 ```
 
 Normalize that series:
@@ -93,15 +85,17 @@ def normalize_reference_series(series):
     rows = []
 
     for observation in series["observations"]:
-        rows.append({
-            "date": observation["observation_date"],
-            "ticker": canonical_ticker,
-            "open": float(observation["open_value"]),
-            "high": float(observation["high_value"]),
-            "low": float(observation["low_value"]),
-            "close": float(observation["close_value"]),
-            "volume": int(observation["volume_value"]),
-        })
+        rows.append(
+            {
+                "date": observation["observation_date"],
+                "ticker": canonical_ticker,
+                "open": float(observation["open_value"]),
+                "high": float(observation["high_value"]),
+                "low": float(observation["low_value"]),
+                "close": float(observation["close_value"]),
+                "volume": int(observation["volume_value"]),
+            }
+        )
 
     return rows
 ```
@@ -131,13 +125,9 @@ def fetch_approved_sample_prices(
 Example:
 
 ```python
-instrument_prices = fetch_approved_sample_prices(
-    "AAPL US Equity"
-)
+instrument_prices = fetch_approved_sample_prices("AAPL US Equity")
 
-benchmark_prices = fetch_approved_sample_prices(
-    "SPX Index"
-)
+benchmark_prices = fetch_approved_sample_prices("SPX Index")
 ```
 
 The returned rows should use:
@@ -194,8 +184,7 @@ Conceptual signature:
 def normalize_bloomberg_history(
     raw_data,
     canonical_ticker,
-):
-    ...
+): ...
 ```
 
 The result must use:

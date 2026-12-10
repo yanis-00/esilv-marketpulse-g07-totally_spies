@@ -1,7 +1,6 @@
-
-from pathlib import Path
 import csv
 import json
+from pathlib import Path
 
 from analytics import (
     align_series,
@@ -9,14 +8,11 @@ from analytics import (
     calculate_period_return,
     calculate_relative_performance,
 )
-
-from providers.yahoo_provider import fetch_yahoo_prices
-
 from providers.bloomberg_provider import (
-    fetch_bloomberg_prices,
     ACCESS_MODE,
+    fetch_bloomberg_prices,
 )
-
+from providers.yahoo_provider import fetch_yahoo_prices
 
 # --------------------------------------------------
 # CONFIGURATION
@@ -37,6 +33,7 @@ YAHOO_SYMBOLS = {
 # DATA LOADING
 # --------------------------------------------------
 
+
 def load_instruments():
     with open(DATA_DIR / "instruments.json", encoding="utf-8") as file:
         return json.load(file)
@@ -51,6 +48,7 @@ def load_prices():
 # CSV PROVIDER
 # --------------------------------------------------
 
+
 def normalize_price_row(row):
     return {
         "date": row["date"],
@@ -64,11 +62,7 @@ def normalize_price_row(row):
 
 
 def filter_prices(prices, ticker):
-    return [
-        normalize_price_row(row)
-        for row in prices
-        if row["ticker"] == ticker
-    ]
+    return [normalize_price_row(row) for row in prices if row["ticker"] == ticker]
 
 
 def fetch_csv_prices(ticker):
@@ -79,6 +73,7 @@ def fetch_csv_prices(ticker):
 # --------------------------------------------------
 # MARKET SNAPSHOT
 # --------------------------------------------------
+
 
 def build_market_snapshot(
     provider="bloomberg",
@@ -95,7 +90,6 @@ def build_market_snapshot(
 
     # Select the provider
     if provider == "csv":
-
         instrument_prices = fetch_csv_prices(instrument_ticker)
         benchmark_prices = fetch_csv_prices(benchmark_ticker)
 
@@ -103,7 +97,6 @@ def build_market_snapshot(
         access_mode = "LOCAL_CSV_SAMPLE"
 
     elif provider == "yahoo":
-
         instrument_prices = fetch_yahoo_prices(
             symbol=YAHOO_SYMBOLS[instrument_ticker],
             canonical_ticker=instrument_ticker,
@@ -122,34 +115,22 @@ def build_market_snapshot(
         access_mode = "YAHOO_FINANCE"
 
     elif provider == "bloomberg":
+        instrument_prices = fetch_bloomberg_prices(instrument_ticker)
 
-        instrument_prices = fetch_bloomberg_prices(
-            instrument_ticker
-        )
-
-        benchmark_prices = fetch_bloomberg_prices(
-            benchmark_ticker
-        )
+        benchmark_prices = fetch_bloomberg_prices(benchmark_ticker)
 
         provider_name = "Bloomberg stage"
         access_mode = ACCESS_MODE
 
     else:
-        raise ValueError(
-            f"Unsupported provider: {provider}. "
-            "Choose csv, yahoo, or bloomberg."
-        )
+        raise ValueError(f"Unsupported provider: {provider}. Choose csv, yahoo, or bloomberg.")
 
     # Validate the returned data
     if not instrument_prices:
-        raise ValueError(
-            f"No prices found for {instrument_ticker}"
-        )
+        raise ValueError(f"No prices found for {instrument_ticker}")
 
     if not benchmark_prices:
-        raise ValueError(
-            f"No prices found for {benchmark_ticker}"
-        )
+        raise ValueError(f"No prices found for {benchmark_ticker}")
 
     # Existing analytics are reused for every provider
     aligned_instrument, aligned_benchmark = align_series(
@@ -158,30 +139,20 @@ def build_market_snapshot(
     )
 
     if not aligned_instrument:
-        raise ValueError(
-            "No common dates found between instrument and benchmark"
-        )
+        raise ValueError("No common dates found between instrument and benchmark")
 
-    instrument_return = calculate_period_return(
-        aligned_instrument
-    )
+    instrument_return = calculate_period_return(aligned_instrument)
 
-    benchmark_return = calculate_period_return(
-        aligned_benchmark
-    )
+    benchmark_return = calculate_period_return(aligned_benchmark)
 
     relative_performance = calculate_relative_performance(
         instrument_return,
         benchmark_return,
     )
 
-    instrument_base_100 = calculate_base_100(
-        aligned_instrument
-    )
+    instrument_base_100 = calculate_base_100(aligned_instrument)
 
-    benchmark_base_100 = calculate_base_100(
-        aligned_benchmark
-    )
+    benchmark_base_100 = calculate_base_100(aligned_benchmark)
 
     # Common output structure
     return {
@@ -204,6 +175,7 @@ def build_market_snapshot(
 # --------------------------------------------------
 # APPLICATION
 # --------------------------------------------------
+
 
 def main(provider="bloomberg"):
 
@@ -236,15 +208,9 @@ def main(provider="bloomberg"):
     print("Last date:", aligned_instrument[-1]["date"])
     print()
 
-    print(
-        f"Instrument return: "
-        f"{snapshot['instrument_return']:.2f}%"
-    )
+    print(f"Instrument return: {snapshot['instrument_return']:.2f}%")
 
-    print(
-        f"Benchmark return: "
-        f"{snapshot['benchmark_return']:.2f}%"
-    )
+    print(f"Benchmark return: {snapshot['benchmark_return']:.2f}%")
 
     print()
 

@@ -1,8 +1,7 @@
-from dash import Dash, dcc, html
 import plotly.graph_objects as go
+from dash import Dash, dcc, html
 
 from main import build_market_snapshot
-
 
 snapshot = build_market_snapshot()
 instrument = snapshot["instrument"]
@@ -33,25 +32,22 @@ figure.update_layout(
 app = Dash(__name__)
 app.title = "MarketPulse"
 
-app.layout = html.Main([
-    html.H1("MarketPulse"),
-    html.P(f"Provider: {snapshot['provider']}"),
-    html.P(f"Access mode: {snapshot['access_mode']}"),
-    html.P(f"Instrument: {instrument['ticker']} – {instrument['name']}"),
-    html.P(f"Benchmark: {benchmark['ticker']} – {benchmark['name']}"),
-    html.P(f"Period: {snapshot['lookback']}"),
-    html.P(f"Interval: {snapshot['interval']}"),
-
-    html.H2("Performance"),
-    html.P(f"Instrument return: {snapshot['instrument_return']:+.2f}%"),
-    html.P(f"Benchmark return: {snapshot['benchmark_return']:+.2f}%"),
-    html.P(
-        f"Relative performance: "
-        f"{snapshot['relative_performance']:+.2f} percentage points"
-    ),
-
-    dcc.Graph(figure=figure),
-])
+app.layout = html.Main(
+    [
+        html.H1("MarketPulse"),
+        html.P(f"Provider: {snapshot['provider']}"),
+        html.P(f"Access mode: {snapshot['access_mode']}"),
+        html.P(f"Instrument: {instrument['ticker']} – {instrument['name']}"),
+        html.P(f"Benchmark: {benchmark['ticker']} – {benchmark['name']}"),
+        html.P(f"Period: {snapshot['lookback']}"),
+        html.P(f"Interval: {snapshot['interval']}"),
+        html.H2("Performance"),
+        html.P(f"Instrument return: {snapshot['instrument_return']:+.2f}%"),
+        html.P(f"Benchmark return: {snapshot['benchmark_return']:+.2f}%"),
+        html.P(f"Relative performance: {snapshot['relative_performance']:+.2f} percentage points"),
+        dcc.Graph(figure=figure),
+    ]
+)
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8050)
